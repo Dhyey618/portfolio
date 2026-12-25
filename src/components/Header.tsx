@@ -1,10 +1,6 @@
-import {
-  useId,
-  useRef,
-  useState,
-  type KeyboardEvent,
-  type ReactNode,
-} from 'react'
+import { useId, useRef, useState, type KeyboardEvent } from 'react'
+import logoDark from '../assets/logo-dark-mode.svg'
+import logoLight from '../assets/logo-light-mode.svg'
 
 export interface NavItem {
   label: string
@@ -12,10 +8,8 @@ export interface NavItem {
 }
 
 export interface HeaderProps {
-  /** Display name shown next to the logo slot. */
+  /** Display name shown next to the logo. */
   title?: string
-  /** Optional custom logo element. Leaves a reserved placeholder when omitted. */
-  logo?: ReactNode
   /** In-page section navigation links. */
   navItems?: NavItem[]
   /** Currently active section id (with or without leading `#`). */
@@ -34,7 +28,6 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
 
 export function Header({
   title = 'Dhyey Ghetia',
-  logo,
   navItems = DEFAULT_NAV_ITEMS,
   activeSection,
   skipTo = '#main-content',
@@ -76,17 +69,14 @@ export function Header({
           href="#top"
           className="inline-flex items-center gap-3 rounded-md text-[var(--text-h)] no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
         >
-          <span
-            data-testid="logo-slot"
-            aria-hidden={logo ? undefined : true}
-            className={
-              logo
-                ? 'inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md'
-                : 'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-dashed border-[var(--border)] bg-[var(--code-bg)]'
-            }
-          >
-            {logo ?? null}
-          </span>
+          <picture className="block h-9 w-9 shrink-0">
+            <source srcSet={logoDark} media="(prefers-color-scheme: dark)" />
+            <img
+              src={logoLight}
+              alt=""
+              className="h-full w-full object-contain"
+            />
+          </picture>
           <span className="text-lg font-semibold tracking-tight">{title}</span>
         </a>
 

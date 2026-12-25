@@ -1,6 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
+import logoDark from '../assets/logo-dark-mode.svg'
+import logoLight from '../assets/logo-light-mode.svg'
 import { Header } from './Header'
 
 describe('Header', () => {
@@ -14,23 +16,20 @@ describe('Header', () => {
     expect(homeLink).toHaveAttribute('href', '#top')
   })
 
-  it('reserves an accessible hidden logo slot when no logo is provided', () => {
+  it('renders the light and dark mode logos directly in the home link', () => {
     render(<Header />)
 
-    const logoSlot = screen.getByTestId('logo-slot')
+    const banner = screen.getByRole('banner')
+    const homeLink = within(banner).getByRole('link', { name: 'Dhyey Ghetia' })
+    const picture = homeLink.querySelector('picture')
+    const darkSource = picture?.querySelector('source')
+    const lightImg = picture?.querySelector('img')
 
-    expect(logoSlot).toBeInTheDocument()
-    expect(logoSlot).toBeEmptyDOMElement()
-    expect(logoSlot).toHaveAttribute('aria-hidden', 'true')
-  })
-
-  it('renders a custom logo when provided', () => {
-    render(<Header logo={<img src="/logo.svg" alt="DG logo" />} />)
-
-    const logoSlot = screen.getByTestId('logo-slot')
-
-    expect(logoSlot).not.toHaveAttribute('aria-hidden')
-    expect(within(logoSlot).getByRole('img', { name: 'DG logo' })).toBeVisible()
+    expect(picture).toBeInTheDocument()
+    expect(darkSource).toHaveAttribute('media', '(prefers-color-scheme: dark)')
+    expect(darkSource).toHaveAttribute('srcset', logoDark)
+    expect(lightImg).toHaveAttribute('src', logoLight)
+    expect(lightImg).toHaveAttribute('alt', '')
   })
 
   it('renders a single primary navigation landmark with default section links', () => {
