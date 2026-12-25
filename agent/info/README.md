@@ -26,6 +26,7 @@ This folder is the single source of truth for context about **Dhyey Ghetia**, th
   - `npm run typecheck` — type-check without emitting files (`tsc -b --noEmit`)
   - `npm run lint` — run ESLint across the repo (`lint:fix` to auto-fix)
   - `npm run format:check` — check formatting with Prettier (`format` to write)
+  - `npm run test` — run unit tests once with Vitest (`test:watch` for watch mode)
   - `npm run preview` — preview the production build
 - **Pre-commit Checks:** Husky runs `lint-staged` (ESLint with `--max-warnings=0` on `*.{ts,tsx}` and `prettier --check` on staged source, config, style, and markdown files) plus `npm run typecheck`.
 
