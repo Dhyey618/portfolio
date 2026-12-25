@@ -13,8 +13,11 @@ This folder is the single source of truth for context about **Dhyey Ghetia**, th
   - Vite 8
   - Tailwind CSS v4 (`@tailwindcss/vite`)
   - ESLint 10 (`typescript-eslint`, React Hooks, React Refresh)
+- **Brand Colors:**
+  - Green: `#112f2c` (`--brand-green` / `bg-brand-green` / `text-brand-green`)
+  - Pink: `#fdd4bd` (`--brand-pink` / `bg-brand-pink` / `text-brand-pink`)
 - **Current Layout:**
-  - `src/components/` — reusable UI components (currently empty)
+  - `src/components/` — reusable UI components (`Header.tsx` + tests)
   - `src/sections/` — page sections such as hero, about, experience, projects, contact (currently empty)
   - `src/assets/` — local images and static media
   - `public/` — static public assets (favicon, icons, downloadable CV later)
