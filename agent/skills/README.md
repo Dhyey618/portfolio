@@ -13,21 +13,25 @@ This folder defines how AI assistants should work in this repository: cleanly, a
 ## Core Principles
 
 ### 1. Context Efficiency
+
 - Read only the files needed for the task; avoid broad scans of `node_modules/`, `dist/`, or unrelated folders.
 - Put durable facts in `agent/info/` and repeatable rules in `agent/skills/` so instructions do not have to be repeated in every prompt.
 - Keep generated files and documentation concise and scannable.
 
 ### 2. Minimal, Scoped Changes
+
 - Change only what the task asks for — no unrequested refactors, rewrites, or extra dependencies.
 - Reuse existing components, utilities, and Tailwind tokens before creating new abstractions.
 - Remove template boilerplate only when requested or directly replaced by the feature being built.
 
 ### 3. Content Accuracy (Zero Fabrication)
+
 - Never invent personal facts, job titles, dates, metrics, education details, or URLs.
 - Pull biographical and CV facts strictly from `agent/info/` or the user's explicit input.
 - If required information is missing, ask the user or leave a clearly marked `TODO` placeholder.
 
 ### 4. Code & Repo Conventions
+
 - **TypeScript:** keep types strict and explicit; avoid `any`.
 - **React:** use small, focused function components with clear prop interfaces.
 - **Structure:**
@@ -38,11 +42,14 @@ This folder defines how AI assistants should work in this repository: cleanly, a
 - **Accessibility:** use semantic HTML, meaningful `alt` text, keyboard-friendly controls, and clear heading hierarchy.
 
 ### 5. Verification Before Finishing
-- After code changes, run `npm run lint` and `npm run build` (and fix any errors introduced).
-- For docs-only changes, verify file paths and links match the actual repo structure.
+
+- After code changes, run `npm run lint`, `npm run format:check`, and `npm run build` (and fix any errors introduced).
+- Pre-commit hooks enforce ESLint (`--max-warnings=0`), Prettier checks on staged files, and TypeScript type-checking (`npm run typecheck`). Do not bypass hooks with `--no-verify`.
+- For docs-only changes, verify file paths, links, and formatting match the actual repo structure.
 - Summarize what changed and note any open items or assumptions briefly.
 
 ### 6. Git & Branch Hygiene
+
 - Work on the current feature branch; keep commits focused and logically grouped.
 - Do not commit secrets, `.env` files, or build artifacts (`dist/`).
 
@@ -54,6 +61,6 @@ This folder defines how AI assistants should work in this repository: cleanly, a
 
 ## Skill Index
 
-| Skill | Purpose |
-| --- | --- |
+| Skill                            | Purpose                                                 |
+| -------------------------------- | ------------------------------------------------------- |
 | [`_template.md`](./_template.md) | Reusable template for creating new repo-specific skills |
